@@ -6,23 +6,6 @@ REST API backend untuk platform **VEHIX** — marketplace kendaraan bekas yang m
 - **Swagger UI:** (https://0259-api-vehix.vercel.app/api-docs/)
 - **Web Chatbot :(https://0259-api-vehix.vercel.app/chatbot)
 
-## Pemenuhan Ketentuan Proyek
-
-| Area | Status di Repositori | Keterangan |
-|---|---|---|
-| Autentikasi & Keamanan | Terimplementasi & Diuji | JWT Access/Refresh Token (SHA-256 hashed + rotation), bcrypt, Helmet, CORS, Rate Limit |
-| Manajemen Pengguna & Alamat | Terimplementasi & Diuji | Profil pengguna, CRUD alamat, pencarian, koordinat, dan alamat utama transaksional |
-| Kendaraan & Gambar | Terimplementasi & Diuji | CRUD kendaraan, upload/hapus foto via Multer & Cloudinary (JPEG/PNG/WebP maks 5MB) |
-| Analisis AI & Estimasi Harga | Terimplementasi & Diuji | Google Gemini (`@google/genai`), `AnalysisDraft` provenance, CRUDS riwayat estimasi |
-| Marketplace & Listing | Terimplementasi & Diuji | Pencarian, filter kombinasi, sort, pagination, status listing, manajemen foto listing |
-| Favorit | Terimplementasi & Diuji | Tambah, daftar, cari, hapus favorit per akun (unik per `userId` & `vehicleId`) |
-| Chat & Realtime | Terimplementasi & Diuji | REST API percakapan + Socket.IO (JWT auth, room guard, typing indicator, event pesan) |
-| DealHarga (Negosiasi) | Terimplementasi & Diuji | Offer penjual, edit/batal sebelum diterima, terima/tolak pembeli, riwayat, metadata card di chat |
-| Transaksi Online & COD | Terimplementasi & Diuji | Checkout dari offer `accepted`, idempotency, simulasi pembayaran, cek jarak COD via OSRM/Haversine |
-| Chatbot Asisten VEHIX | Terimplementasi | Endpoint REST `/api/chatbot` + tampilan web statis di `/chatbot` dengan guardrail topik |
-| Dokumentasi API | Terimplementasi | Swagger/OpenAPI 3.0 (45 path terverifikasi) |
-| Pengujian Otomatis | Lulus | 12 test suites, 91 tests lulus (`npm test -- --runInBand`) |
-
 ## Teknologi yang Digunakan
 
 - **Runtime & Framework:** Node.js (CommonJS), Express.js 5
