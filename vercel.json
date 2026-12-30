@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "src/routes/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/chatbot",
+      "destination": "/chatbot/index.html"
+    },
+    {
+      "source": "/chatbot/(.*)",
+      "destination": "/chatbot/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ]
+}

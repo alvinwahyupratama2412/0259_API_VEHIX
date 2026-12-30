@@ -1,5 +1,6 @@
 'use strict';
 
+const path = require('path');
 const swaggerJsdoc = require('swagger-jsdoc');
 
 const options = {
@@ -12,6 +13,10 @@ const options = {
         'REST API untuk platform marketplace dan estimasi harga kendaraan bekas VEHIX (Node.js + Express + Sequelize + PostgreSQL). Mencakup Modul A-K (REQ-1 s.d. REQ-76).',
     },
     servers: [
+      {
+        url: '/',
+        description: 'Current Server',
+      },
       {
         url: 'http://localhost:3000',
         description: 'Local Development Server',
@@ -27,7 +32,7 @@ const options = {
       },
     },
   },
-  apis: ['./src/routes/*.js'],
+  apis: [path.join(__dirname, '..', 'routes', '*.js').replace(/\\/g, '/')],
 };
 
 const swaggerSpec = swaggerJsdoc(options);

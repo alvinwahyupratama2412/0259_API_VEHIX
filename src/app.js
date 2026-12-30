@@ -69,7 +69,30 @@ app.use('/api/offers', offerRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/maps', mapRoutes);
 app.use('/api/chatbot', chatbotRoutes);
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+const swaggerCdnBase = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0';
+const swaggerCsp = helmet.contentSecurityPolicy({
+  directives: {
+    defaultSrc: ["'self'"],
+    scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+    styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+    imgSrc: ["'self'", 'data:', 'https://cdn.jsdelivr.net'],
+    connectSrc: ["'self'", 'https:'],
+    fontSrc: ["'self'", 'data:', 'https://cdn.jsdelivr.net'],
+  },
+});
+
+app.use(
+  '/api-docs',
+  swaggerCsp,
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    customCssUrl: `${swaggerCdnBase}/swagger-ui.css`,
+    customJs: [
+      `${swaggerCdnBase}/swagger-ui-bundle.js`,
+      `${swaggerCdnBase}/swagger-ui-standalone-preset.js`,
+    ],
+  })
+);
 app.get('/', (req, res) => {
   res.json({
     success: true,
