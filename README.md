@@ -3,13 +3,8 @@
 REST API backend untuk platform **VEHIX** — marketplace kendaraan bekas yang mencakup autentikasi JWT, pengelolaan profil dan alamat, analisis visual kendaraan berbasis Google Gemini, estimasi harga referensi pasar beserta riwayatnya, manajemen listing, favorit, percakapan realtime berbasis Socket.IO, negosiasi DealHarga, transaksi online (simulasi pembayaran), pengecekan jarak COD melalui OSRM dengan fallback Haversine, serta chatbot Asisten VEHIX.
 
 ## Tautan Penting
-
-- **Deployment:** `[isi setelah tersedia]`
-- **Swagger UI:** `[isi URL jika sudah tersedia]` (lokal: `http://localhost:3000/api-docs`)
-- **OpenAPI JSON:** `[isi URL jika tersedia]`
-- **Repository:** `[isi URL repository]`
-- **Aplikasi/client:** `[isi jika ada]`
-- **Web Chatbot (lokal):** `http://localhost:3000/chatbot`
+- **Swagger UI:** (https://0259-api-vehix.vercel.app/api-docs/)
+- **Web Chatbot :(https://0259-api-vehix.vercel.app/chatbot)
 
 ## Pemenuhan Ketentuan Proyek
 
@@ -70,19 +65,29 @@ VEHIXBackend/
 
 ## Use Case Diagram
 
-<!-- Tambahkan gambar Use Case Diagram di bagian ini. -->
-![Use Case Diagram](...)
+• Use Case Diagram Authentication & User Management
+<img width="1112" height="704" alt="image" src="https://github.com/user-attachments/assets/d75b77a2-31c8-411f-bd48-37db67f51bb9" />
 
-## Basis Data
+• Use Case Diagram AI Estimation & History
+<img width="1038" height="1062" alt="image" src="https://github.com/user-attachments/assets/1d6c5605-3e68-4e29-b729-420f388fab6a" />
+
+• Use Case Diagram Marketplace, Listing & Favorite
+<img width="982" height="1124" alt="image" src="https://github.com/user-attachments/assets/29222851-25c0-4b1f-b464-e22ec41553d2" />
+
+• Use Case Diagram Chat, Negotiation & DealHarga
+<img width="668" height="1010" alt="image" src="https://github.com/user-attachments/assets/b43b9323-6c69-419d-b2b1-b48a99c758f1" />
+
+• Use Case Diagram Online Transaction & Address
+<img width="1080" height="796" alt="image" src="https://github.com/user-attachments/assets/4d2ca21c-7b74-471a-9c73-65be7a6956af" />
+
+• Use Case Diagram COD Transaction
+<img width="1090" height="498" alt="image" src="https://github.com/user-attachments/assets/76a5f1d3-1925-4061-b01b-e88f8f2fafd4" />
+
+
 
 ### Entity Relationship Diagram (ERD)
+<img width="1592" height="874" alt="image" src="https://github.com/user-attachments/assets/e26ac843-ad91-46b0-a7fa-fb18df7f51e7" />
 
-<!-- Tambahkan gambar ERD di bagian ini. -->
-![ERD VEHIX](...)
-
-### Keterangan Tabel
-
-<!-- Isi penjelasan tabel dan relasi setelah diagram final tersedia. -->
 
 ## Daftar Endpoint
 
@@ -266,22 +271,22 @@ Repositori ini belum menyertakan file konfigurasi deployment (seperti `vercel.js
 
 <!-- Rentang tanggal belum terverifikasi dari riwayat Git karena repositori baru diinisialisasi. Isi rentang tanggal sesuai catatan perkuliahan/proyek Anda. -->
 
-### Minggu 9–10 ( `[isi rentang tanggal]` )
+### Minggu 9–10 
 
 - Inisialisasi struktur proyek Node.js, Express 5, Sequelize 6, PostgreSQL, `.gitignore`, `.sequelizerc`, dan `.env.example`.
 - Penyiapan koneksi database, middleware keamanan (`helmet`, `cors`, `express-rate-limit`), error handler, dan endpoint health check.
 
-### Minggu 11–12 ( `[isi rentang tanggal]` ) *(Gabungan Minggu 11 & 12)*
+### Minggu 11–12 
 
 - Pembuatan model dan migration untuk pengguna, profil, refresh token, kendaraan, gambar kendaraan, estimasi, favorit, dan alamat.
 - Penyiapan konfigurasi Cloudinary, Swagger/OpenAPI, serta pola arsitektur `routes -> controllers -> services -> models`.
 
-### Minggu 13–14 ( `[isi rentang tanggal]` ) *(Gabungan Minggu 13 & 14)*
+### Minggu 13–14 
 
 - Implementasi autentikasi JWT dengan rotasi refresh token, pengelolaan profil pengguna, dan validasi input.
 - Pengembangan fitur kendaraan, unggah gambar Cloudinary, analisis visual Gemini, riwayat estimasi harga, marketplace publik, listing penjual, favorit, dan alamat.
 
-### Minggu 15 ( `[isi rentang tanggal]` )
+### Minggu 15
 
 - Implementasi percakapan realtime dengan Socket.IO, metadata kartu DealHarga, riwayat negosiasi, transaksi online (simulasi pembayaran), dan kelayakan COD berbasis OSRM dengan fallback Haversine.
 - Penambahan endpoint serta tampilan web chatbot Asisten VEHIX dengan pembatasan topik.
