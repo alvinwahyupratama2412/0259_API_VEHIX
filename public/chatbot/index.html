@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>VEHIX Assistant</title>
+    <link rel="stylesheet" href="/chatbot/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">V</div>
+          <div>
+            <strong>VEHIX</strong>
+            <span>AI Assistant</span>
+          </div>
+        </div>
+
+        <button class="new-chat" id="newChatButton" type="button">
+          <span>+</span> Percakapan baru
+        </button>
+
+        <nav class="chat-list" id="chatList" aria-label="Riwayat percakapan"></nav>
+
+        <button class="user-profile" id="userButton" type="button">
+          <span class="avatar" id="avatar">V</span>
+          <span class="user-copy">
+            <strong id="userName">Masuk ke VEHIX</strong>
+            <small id="userEmail">Belum login</small>
+          </span>
+          <span class="logout-icon" id="logoutIcon" title="Keluar" hidden>↪</span>
+        </button>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="chat-header">
+          <button class="menu-button" id="menuButton" type="button" aria-label="Buka menu">☰</button>
+          <div class="assistant-status">
+            <div class="assistant-avatar">V</div>
+            <div>
+              <strong>Asisten VEHIX</strong>
+              <span><i></i> Siap membantu</span>
+            </div>
+          </div>
+          <button class="icon-button" id="deleteChatButton" type="button" title="Hapus percakapan" hidden>⌫</button>
+        </header>
+
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="welcome-icon">V</div>
+            <h1>Halo, saya Asisten VEHIX</h1>
+            <p>Temukan kendaraan, cek estimasi, atau tanyakan tentang layanan VEHIX.</p>
+            <div class="quick-prompts" id="quickPrompts">
+              <button type="button" data-prompt="Cari mobil Toyota di Yogyakarta dengan harga di bawah 300 juta">Cari mobil di Yogyakarta</button>
+              <button type="button" data-prompt="Bagaimana cara mengecek riwayat estimasi harga saya?">Lihat estimasi saya</button>
+              <button type="button" data-prompt="Apa saja yang perlu diperiksa saat membeli mobil bekas?">Tips beli mobil bekas</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" maxlength="1500" placeholder="Tanyakan tentang kendaraan atau fitur VEHIX..." aria-label="Pesan"></textarea>
+          <button class="send-button" id="sendButton" type="submit" aria-label="Kirim">➤</button>
+        </form>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="authModal" hidden>
+      <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="modal-close" id="closeModal" type="button" aria-label="Tutup">×</button>
+        <div class="auth-mark">V</div>
+        <h2 id="authTitle">Masuk ke VEHIX</h2>
+        <p>Gunakan akun VEHIX untuk membuka riwayat chatbot.</p>
+        <form id="loginForm">
+          <label>Email
+            <input id="emailInput" type="email" autocomplete="email" required />
+          </label>
+          <label>Password
+            <input id="passwordInput" type="password" autocomplete="current-password" required />
+          </label>
+          <p class="form-error" id="loginError" hidden></p>
+          <button class="auth-submit" id="loginButton" type="submit">Masuk</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+    <script src="/chatbot/app.js"></script>
+  </body>
+</html>
